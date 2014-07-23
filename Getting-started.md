@@ -1,0 +1,1 @@
+Small how-to which describes how to run OpenSC GUI on each platform.
