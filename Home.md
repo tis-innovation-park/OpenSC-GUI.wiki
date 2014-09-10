@@ -8,3 +8,6 @@ OpenSC-GUI provides an easy way to manage the PIN for different smart-cards. It 
 
 https://github.com/OpenSC/OpenSC/wiki/SmartCardHSM
 
+# Translations
+
+We will translate using http://qt-project.org/doc/qt-4.8/linguist-manager.html
