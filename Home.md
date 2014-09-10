@@ -17,13 +17,17 @@ We will translate using http://qt-project.org/doc/qt-4.8/linguist-manager.html
 On GNU/Linux for GNU/Linux
 
 Install dependencies 
+
 *FIXME*
 
 Execute commands to compile the project
 
 $ cd [OpenSC GUI SRC DIR]
+
 $ mkdir build
+
 $ cd build
+
 $ emake ..
 
 
