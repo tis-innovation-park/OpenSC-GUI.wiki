@@ -3,3 +3,8 @@ OpenSC GUI is a GUI-extension for the well known [OpenSC](https://github.com/Ope
 It was initiated by the [Autonomous Province of Bolzano, South Tyrol](http://www.provincia.bz.it/informatica/) in collaboration with the [TIS-innovation-park](https://tis.bz.it/open). OpenSC-GUI was developed in C++ with the [Qt-Framework](http://qt-project.org) in collaboration with KMS-Mechatronics.
 
 OpenSC-GUI provides an easy way to manage the PIN for different smart-cards. It provides an easy to use GUI-interface developed for the end-user.
+
+# Information about configuring Internet Explorer to use the OpenSC drivers
+
+https://github.com/OpenSC/OpenSC/wiki/SmartCardHSM
+
