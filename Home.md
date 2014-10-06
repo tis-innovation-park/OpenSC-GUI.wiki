@@ -28,7 +28,7 @@ $ mkdir build
 
 $ cd build
 
-$ emake ..
+$ cmake ..
 
 
 
