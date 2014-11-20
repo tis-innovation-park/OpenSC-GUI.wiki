@@ -74,7 +74,7 @@ Linking CXX executable buergerkarte
 
 The following script can be used to generate Debian packages:
 
-````ShellSession
+````Shell
 #!/bin/sh
 
 d=$(dirname $0)
