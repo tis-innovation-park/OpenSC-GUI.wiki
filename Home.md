@@ -69,3 +69,13 @@ Scanning dependencies of target buergerkarte
 Linking CXX executable buergerkarte
 [100%] Built target buergerkarte
 ````
+
+#Generating installers for Debian
+
+TODO
+
+#Generating installers for Windows
+
+TODO
+
+#Generating installers for OSX
