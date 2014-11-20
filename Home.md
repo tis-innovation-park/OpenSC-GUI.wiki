@@ -32,7 +32,7 @@ Execute commands to compile the project
 
 A successful build would look like the following:
 
-````
+````ShellSession
 :~/OpenSC-GUI/build$ cmake ..
 -- Found OpenSSL: /usr/lib/i386-linux-gnu/libssl.so;/usr/lib/i386-linux-gnu/libcrypto.so (found version "1.0.1f") 
 -- Configuring done
