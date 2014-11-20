@@ -14,7 +14,7 @@ We will translate using http://qt-project.org/doc/qt-4.8/linguist-manager.html
 
 # Compiling
 
-On GNU/Linux for GNU/Linux
+On GNU/Linux (32 bit) for GNU/Linux (32 bit & 64 bit)
 
 Install dependencies 
 
@@ -24,13 +24,48 @@ Install dependencies
 
 Execute commands to compile the project
 
-$ cd [OpenSC GUI SRC DIR]
-
-$ mkdir build
-
-$ cd build
-
-$ cmake .. && make
+    $ cd [OpenSC GUI SRC DIR]
+    $ mkdir build
+    $ cd build
+    $ cmake .. && make
 
 
+A successful build would look like the following:
 
+````
+:~/OpenSC-GUI/build$ cmake ..
+-- Found OpenSSL: /usr/lib/i386-linux-gnu/libssl.so;/usr/lib/i386-linux-gnu/libcrypto.so (found version "1.0.1f") 
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/tesh/OpenSC-GUI/build
+:~/OpenSC-GUI/build$ make
+[  3%] Generating qrc_buergerkarte.cxx
+[  7%] Generating moc_mainwidget.cxx
+[ 11%] Generating moc_cardcontrolhandler.cxx
+[ 15%] Generating moc_statusbar.cxx
+[ 19%] Generating moc_logger.cxx
+[ 23%] Generating moc_pukdialog.cxx
+[ 26%] Generating moc_aboutdialog.cxx
+[ 30%] Generating ui_mainwidget.h
+[ 34%] Generating ui_pukdialog.h
+[ 38%] Generating ui_aboutdialog.h
+Scanning dependencies of target buergerkarte
+[ 42%] Building CXX object src/CMakeFiles/buergerkarte.dir/main.cpp.o
+[ 46%] Building CXX object src/CMakeFiles/buergerkarte.dir/mainwidget.cpp.o
+[ 50%] Building CXX object src/CMakeFiles/buergerkarte.dir/cardcontrolhandler.cpp.o
+[ 53%] Building CXX object src/CMakeFiles/buergerkarte.dir/error.cpp.o
+[ 57%] Building CXX object src/CMakeFiles/buergerkarte.dir/logger.cpp.o
+[ 61%] Building CXX object src/CMakeFiles/buergerkarte.dir/statusbar.cpp.o
+[ 65%] Building CXX object src/CMakeFiles/buergerkarte.dir/pukdialog.cpp.o
+[ 69%] Building CXX object src/CMakeFiles/buergerkarte.dir/aboutdialog.cpp.o
+[ 73%] Building CXX object src/CMakeFiles/buergerkarte.dir/x509certificatehandler.cpp.o
+[ 76%] Building CXX object src/CMakeFiles/buergerkarte.dir/moc_mainwidget.cxx.o
+[ 80%] Building CXX object src/CMakeFiles/buergerkarte.dir/moc_cardcontrolhandler.cxx.o
+[ 84%] Building CXX object src/CMakeFiles/buergerkarte.dir/moc_statusbar.cxx.o
+[ 88%] Building CXX object src/CMakeFiles/buergerkarte.dir/moc_logger.cxx.o
+[ 92%] Building CXX object src/CMakeFiles/buergerkarte.dir/moc_pukdialog.cxx.o
+[ 96%] Building CXX object src/CMakeFiles/buergerkarte.dir/moc_aboutdialog.cxx.o
+[100%] Building CXX object src/CMakeFiles/buergerkarte.dir/qrc_buergerkarte.cxx.o
+Linking CXX executable buergerkarte
+[100%] Built target buergerkarte
+````
