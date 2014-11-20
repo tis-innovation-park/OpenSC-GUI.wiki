@@ -18,7 +18,9 @@ On GNU/Linux for GNU/Linux
 
 Install dependencies 
 
-build-essential g++ cmake libssl0.9.8 libsslcommon2 libsslcommon2-dev libssl-dev zlibc zlib1g zlib1g-dev qt4-default kernel-package pkg-config libncurses5 libncurses5-dev qt4-dev-tools libqt4-dev 
+
+    build-essential g++ cmake libssl0.9.8 libsslcommon2 libsslcommon2-dev libssl-dev zlibc zlib1g zlib1g-dev     qt4-default kernel-package pkg-config libncurses5 libncurses5-dev qt4-dev-tools libqt4-dev 
+
 
 Execute commands to compile the project
 
