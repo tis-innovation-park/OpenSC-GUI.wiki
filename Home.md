@@ -16,13 +16,11 @@ We will translate using http://qt-project.org/doc/qt-4.8/linguist-manager.html
 
 On GNU/Linux (32 bit) for GNU/Linux (32 bit & 64 bit)
 
-Install dependencies 
+Install dependencies:
 
+    build-essential g++ cmake libsslcommon2-dev libssl-dev zlibc zlib1g kernel-package pkg-config libncurses5-dev qt4-default qt4-dev-tools libqt4-dev 
 
-    build-essential g++ cmake libssl0.9.8 libsslcommon2 libsslcommon2-dev libssl-dev zlibc zlib1g zlib1g-dev     qt4-default kernel-package pkg-config libncurses5 libncurses5-dev qt4-dev-tools libqt4-dev 
-
-
-Execute commands to compile the project
+Execute commands to compile the project:
 
     $ cd [OpenSC GUI SRC DIR]
     $ mkdir build
