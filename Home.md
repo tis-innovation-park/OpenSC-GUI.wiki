@@ -70,7 +70,7 @@ Linking CXX executable buergerkarte
 [100%] Built target buergerkarte
 ````
 
-#Generating installers for Debian
+## Generating installers for Debian
 
 The following script can be used to generate Debian packages:
 
@@ -119,8 +119,8 @@ This can be found in the repo:
 ````
 OpenSC-GUI/installer/deb/createDeb.sh
 ````
-#Generating installers for Windows
+## Generating installers for Windows
 
 TODO
 
-#Generating installers for OSX
+## Generating installers for OSX
