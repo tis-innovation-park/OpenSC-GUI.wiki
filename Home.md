@@ -71,7 +71,7 @@ Linking CXX executable buergerkarte
 # Installers
 ## Generating Installer for Debian/Ubuntu-like
 
-The following script can be used to generate Debian packages:
+The following script can be used to generate Debian packages (to be found as `OpenSC-GUI/installer/deb/createDeb.sh`):
 
 ````Shell
 #!/bin/sh
@@ -107,20 +107,39 @@ cp packages/control packages/buergerkarte/DEBIAN
 chown root.root packages/buergerkarte/usr/bin/buergerkarte
 
 cd packages
-rm buergerkarte*.deb
+rm buergerkarte*.deb -f
 dpkg-deb --build buergerkarte
 mv buergerkarte.deb buergerkarte-$version.deb
 echo buergerkarte-$version.deb created
 ````
+## Generating Installer for MacOS X
 
-This can be found in the repo:
+You may use the following script (to be found as `OpenSC-GUI/installer/osx/buildpkg.sh`):
 
-````
-OpenSC-GUI/installer/deb/createDeb.sh
+````Shell
+#!/bin/sh
+
+currentDir=`dirname $0`
+echo $currentDir
+cd $currentDir
+pwd 
+
+mkdir Build/
+cd Build/
+
+mkdir -p Release/Buergerkarte.app/Contents/
+mkdir Release/Buergerkarte.app/Contents/Resources/
+mkdir Release/Buergerkarte.app/Contents/MacOS/
+
+cp ../../../build/src/buergerkarte  Release/Buergerkarte.app/Contents/MacOS/
+#cp ../../../lib/opensc/lib/mac_osx/libopensc.dylib Release/Buergerkarte.app/Contents/MacOS/libopensc.3.dylib
+cp ../../../lib/opensc/lib/mac_osx/libopensc.3.dylib Release/Buergerkarte.app/Contents/MacOS/libopensc.3.dylib
+cp ../../OpenSC_PKCS11_Module_V1.2.xpi Release/Buergerkarte.app/Contents/MacOS/
+
+pkgbuild --identifier buergerkarte.bz.it --version 1.0 --root Release/ --install-location /Applications/ "Buergerkarte for Mac OS X.pkg"
 ````
 
 ## Generating Installer for Windows
-TODO
 
-## Generating Installer for MacOS X
-TODO
+Please have a look at the MSI-compatible installer project in the `OpenSC-GUI/installer/win32` directory. You will need to rebuild it using [[Inno Setup| http://www.jrsoftware.org/isinfo.php]] (a free installer generator).
+
