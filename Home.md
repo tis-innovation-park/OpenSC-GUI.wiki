@@ -76,19 +76,17 @@ The following script can be used to generate Debian packages (to be found as `Op
 ````Shell
 #!/bin/sh
 
-d=$(dirname $0)
-cd $d
+version="1.1"
 
+d=`dirname $0`
+cd $d
 if [ $? -ne 0 ]; then
   echo cannot cd to $d, aborting
   exit 1
 fi
 
-rm packages/ -rf
+rm -rf packages/
 
-d=$(date "+%Y.%m.%d-%H.%M") 
-
-version="1.0a-$d"
 mkdir -p packages/buergerkarte/usr/bin
 mkdir -p packages/buergerkarte/usr/share/icons/
 mkdir -p packages/buergerkarte/usr/share/applications/
@@ -100,6 +98,7 @@ cp ../../icons/provinz_wappen.png packages/buergerkarte/usr/share/icons/
 cp buergerkarte.desktop packages/buergerkarte/usr/share/applications/
 cp ../OpenSC_PKCS11_Module_V1.2.xpi packages/buergerkarte/usr/local/share/buergerkarte/
 cp control_template packages/buergerkarte/DEBIAN/control
+echo "Version: $version" >> packages/buergerkarte/DEBIAN/control
 
 cd packages
 rm buergerkarte*.deb -f
@@ -107,19 +106,26 @@ fakeroot dpkg-deb --build buergerkarte
 mv buergerkarte.deb buergerkarte-$version.deb
 echo buergerkarte-$version.deb created
 ````
+
 ## Generating Installer for MacOS X
 
-You may use the following script (to be found as `OpenSC-GUI/installer/osx/buildpkg.sh`):
+You may use the following script (to be found as `OpenSC-GUI/installer/osx/createPkg.sh`):
 
 ````Shell
 #!/bin/sh
 
-currentDir=`dirname $0`
-echo $currentDir
-cd $currentDir
-pwd 
+version="1.1"
 
-mkdir Build/
+d=`dirname $0`
+cd $d
+if [ $? -ne 0 ]; then
+  echo cannot cd to $d, aborting
+  exit 1
+fi
+
+rm -rf Release/
+
+mkdir -p Build/
 cd Build/
 
 mkdir -p Release/Buergerkarte.app/Contents/
@@ -131,7 +137,7 @@ cp ../../../build/src/buergerkarte  Release/Buergerkarte.app/Contents/MacOS/
 cp ../../../lib/opensc/lib/mac_osx/libopensc.3.dylib Release/Buergerkarte.app/Contents/MacOS/libopensc.3.dylib
 cp ../../OpenSC_PKCS11_Module_V1.2.xpi Release/Buergerkarte.app/Contents/MacOS/
 
-pkgbuild --identifier buergerkarte.bz.it --version 1.0 --root Release/ --install-location /Applications/ "Buergerkarte for Mac OS X.pkg"
+pkgbuild --identifier buergerkarte.bz.it --version $version --root Release/ --install-location /Applications/ "Buergerkarte for Mac OS X.pkg"
 ````
 
 ## Generating Installer for Windows
